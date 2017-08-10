@@ -36,6 +36,8 @@ This was done during the serialization before, meaning this is a new walking tre
 
 # Serialization
 
+## Overview
+
 All model now have two new methods: `serialize` and `to_dict`:
 ```python
 In [11]: obj.serialize()
@@ -47,7 +49,7 @@ Out[12]: {'name': 'ab'}
 
 `serialize` will return the JSON for the Azure RestAPI. Which means this also trim readonly values. `as_dict` can be configured to:
 
-- Change the key used using a callback that receive attribute name, attribute meta and value. `.` can be used to imply hierarchy
+- Change the key used using a callback that receive attribute name, attribute meta and value. A list can be used to imply hierarchy
 - Keep or not the read only values
 
 Examples:
@@ -55,6 +57,31 @@ Examples:
 In [13]: obj.as_dict(lambda attr, attr_desc, value: "prefix_"+attr)
 Out[13]: {'prefix_name': 'ab'}
 
-In [14]: obj.as_dict(lambda attr, attr_desc, value: "prefix."+attr)
-Out[14]: {'prefix.name': 'ab'}
+In [15]: obj.as_dict(lambda attr, attr_desc, value: ["prefix", attr])
+Out[15]: {'prefix': {'name': 'ab'}}
+```
+
+Three callbacks are available by default:
+
+- attribute_transformer : just use the attribute name
+- full_restapi_key_transformer : use RestAPI complete syntax and hierarchy (like serialize)
+- last_restapi_key_transformer : use RestAPI syntax, but not hierarchy (flatten object, but RestAPI case, close to CLI `to_dict`)
+
+
+## Risk
+
+Low, since this is new methods. But the validation step was removed, and the serializer use now the `full_restapi_key_transformer` (but this is code extraction, not new code)
+
+# Deserialization
+
+## Overview
+
+All model now have two new class methods: `deserialize` and `from_dict`:
+
+```python
+In [19]: a = TestObj.deserialize({'RestName': 'ab'}) ; print(type(a), a)
+<class '__main__.TestObj'> {'name': 'ab'}
+
+In [20]: a = TestObj.from_dict({'name': 'ab'}) ; print(type(a), a)
+<class '__main__.TestObj'> {'name': 'ab'}
 ```
