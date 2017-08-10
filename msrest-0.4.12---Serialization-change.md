@@ -118,3 +118,10 @@ Low, since this is new methods. The Deserializer now use `rest_key_extractor` (b
 
 - serialize / deserialize : No roundtrip in most cases, since `serialize` removes the read-only attributes
 - from_dict / to_dict : Should support roundtrip, or it's a bug
+```python
+In [6]: TestObj.from_dict({'name': 'ab'}).as_dict()
+Out[6]: {'name': 'ab'}
+
+In [7]: a = TestObj.from_dict(TestObj('ab').as_dict()) ; print(type(a), a)
+<class '__main__.TestObj'> {'name': 'ab'}
+```
