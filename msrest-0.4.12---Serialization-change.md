@@ -1,5 +1,25 @@
 This page to describe all the new features related to serialization in msrest 0.4.12. This is already tested with Autorest / SDK / CLI.
 
+# Improved automatic Model parsing
+
+Given a Model like this one:
+
+```python
+        class TestKeyTypeObj(Model):
+
+            _validation = {}
+            _attribute_map = {
+                'attr_d': {'key':'properties.KeyD', 'type': 'int'},
+            }
+```
+Assuming the `create_or_update` operation takes this object as parameter, all these syntax are equivalent:
+```python
+client.operations.create_or_update({'attr_d': 42})
+client.operations.create_or_update({'ATTR_D': 42})
+client.operations.create_or_update({'keyd': 42})
+client.operations.create_or_update({'KEYD': 42})
+```
+
 # Validation
 
 ## Overview
@@ -85,3 +105,16 @@ In [19]: a = TestObj.deserialize({'RestName': 'ab'}) ; print(type(a), a)
 In [20]: a = TestObj.from_dict({'name': 'ab'}) ; print(type(a), a)
 <class '__main__.TestObj'> {'name': 'ab'}
 ```
+
+`from_dict` takes a key extraction callback list. By default, this is the RestAPI extractor and the "robust" extractor (which is case insensitive and parse the last RestAPI key part).
+
+## Risk
+
+Low, since this is new methods. The Deserializer now use `rest_key_extractor` (but this is code extraction, not new code)
+
+# Misc
+
+## Roundtrip
+
+- serialize / deserialize : No roundtrip in most cases, since `serialize` removes the read-only attributes
+- from_dict / to_dict : Should support roundtrip, or it's a bug
