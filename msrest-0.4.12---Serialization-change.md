@@ -24,8 +24,6 @@ client.operations.create_or_update({'PROPERTIES': {'KEYD': 42}})
 
 # Validation
 
-## Overview
-
 All models have now a `validate` method that return a list with the validation that fails:
 
 From this class:
@@ -52,13 +50,7 @@ Out[7]: [msrest.exceptions.ValidationError("Parameter 'name' must have length gr
 
 This will recursively validate the entire model, and return the complete list.
 
-## Risk
-
-This was done during the serialization before, meaning this is a new walking tree algorithm.
-
 # Serialization
-
-## Overview
 
 All model now have two new methods: `serialize` and `to_dict`:
 ```python
@@ -89,14 +81,7 @@ Three callbacks are available by default:
 - full_restapi_key_transformer : use RestAPI complete syntax and hierarchy (like serialize)
 - last_restapi_key_transformer : use RestAPI syntax, but not hierarchy (flatten object, but RestAPI case, close to CLI `to_dict`)
 
-
-## Risk
-
-Low, since this is new methods. But the validation step was removed, and the serializer use now the `full_restapi_key_transformer` (but this is code extraction, not new code)
-
 # Deserialization
-
-## Overview
 
 All model now have two new class methods: `deserialize` and `from_dict`:
 
@@ -136,11 +121,6 @@ This can be used to tweak the deserialisation process if necessary:
         )
         self.assertEqual(timedelta(seconds=10), obj.attr_a)
 ```
-
-
-## Risk
-
-Low, since this is new methods. The Deserializer now use `rest_key_extractor` (but this is code extraction, not new code)
 
 # Misc
 
