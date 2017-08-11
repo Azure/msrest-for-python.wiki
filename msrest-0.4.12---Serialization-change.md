@@ -18,6 +18,8 @@ client.operations.create_or_update({'attr_d': 42})
 client.operations.create_or_update({'ATTR_D': 42})
 client.operations.create_or_update({'keyd': 42})
 client.operations.create_or_update({'KEYD': 42})
+client.operations.create_or_update({'properties': {'keyd': 42}})
+client.operations.create_or_update({'PROPERTIES': {'KEYD': 42}})
 ```
 
 # Validation
@@ -106,7 +108,35 @@ In [20]: a = TestObj.from_dict({'name': 'ab'}) ; print(type(a), a)
 <class '__main__.TestObj'> {'name': 'ab'}
 ```
 
-`from_dict` takes a key extraction callback list. By default, this is the RestAPI extractor and the "robust" extractor (which is case insensitive and parse the last RestAPI key part).
+`from_dict` takes a key extraction callback list. By default, this is the case insensitive RestAPI extractor, the case insensitive attribute extractor and the case insensitive last part of RestAPI key extractor.
+
+This can be used to tweak the deserialisation process if necessary:
+
+```python
+# Scheduler returns duration as "00:00:10"
+        class TestDurationObj(Model):
+            _attribute_map = {
+                'attr_a': {'key':'attr_a', 'type':'duration'},
+            }
+
+        with self.assertRaises(DeserializationError):
+            obj = TestDurationObj.from_dict({
+                "attr_a": "00:00:10"
+            })
+
+        def duration_rest_key_extractor(attr, attr_desc, data):
+            value = rest_key_extractor(attr, attr_desc, data)
+            if attr == "attr_a":
+                # Stupid parsing, this is just a test
+                return "PT"+value[-2:]+"S"
+
+        obj = TestDurationObj.from_dict(
+            {"attr_a": "00:00:10"},
+            key_extractors=[duration_rest_key_extractor]
+        )
+        self.assertEqual(timedelta(seconds=10), obj.attr_a)
+```
+
 
 ## Risk
 
@@ -116,7 +146,11 @@ Low, since this is new methods. The Deserializer now use `rest_key_extractor` (b
 
 ## Roundtrip
 
-- serialize / deserialize : No roundtrip in most cases, since `serialize` removes the read-only attributes
+- serialize / deserialize : No roundtrip in most cases, since `serialize` removes the read-only attributes. But you can override it if necessary:
+```python
+In [7]: a = TestObj.deserialize(TestObj('ab').serialize(keep_readonly=True)) ; print(type(a), a)
+<class '__main__.TestObj'> {'name': 'ab'}
+```
 - from_dict / to_dict : Should support roundtrip, or it's a bug
 ```python
 In [6]: TestObj.from_dict({'name': 'ab'}).as_dict()
