@@ -22,6 +22,11 @@ client.operations.create_or_update({'properties': {'keyd': 42}})
 client.operations.create_or_update({'PROPERTIES': {'KEYD': 42}})
 ```
 
+But since "explicit is better than implicit", the recommended way is now:
+```python
+client.operations.create_or_update(TestKeyTypeObj.from_dict({'attr_d': 42}))
+```
+
 # Validation
 
 All models have now a `validate` method that return a list with the validation that fails:
