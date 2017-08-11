@@ -66,7 +66,7 @@ In [12]: obj.as_dict()
 Out[12]: {'name': 'ab'}
 ```
 
-`serialize` will return the JSON for the Azure RestAPI. Which means this also trim readonly values. `as_dict` can be configured to:
+`serialize` will return the JSON for the Azure RestAPI. Which means this also trim readonly values (but there is a `keep_readonly` parameter). `as_dict` can be configured to:
 
 - Change the key used using a callback that receive attribute name, attribute meta and value. A list can be used to imply hierarchy
 - Keep or not the read only values
