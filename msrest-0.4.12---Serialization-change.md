@@ -73,10 +73,10 @@ Out[12]: {'name': 'ab'}
 
 Examples:
 ```python
-In [13]: obj.as_dict(lambda attr, attr_desc, value: "prefix_"+attr)
+In [13]: obj.as_dict(key_transformer=lambda attr, attr_desc, value: "prefix_"+attr)
 Out[13]: {'prefix_name': 'ab'}
 
-In [15]: obj.as_dict(lambda attr, attr_desc, value: ["prefix", attr])
+In [15]: obj.as_dict(key_transformer=lambda attr, attr_desc, value: ["prefix", attr])
 Out[15]: {'prefix': {'name': 'ab'}}
 ```
 
