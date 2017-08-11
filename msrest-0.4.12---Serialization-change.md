@@ -57,7 +57,7 @@ This will recursively validate the entire model, and return the complete list.
 
 # Serialization
 
-All model now have two new methods: `serialize` and `to_dict`:
+All model now have two new methods: `serialize` and `as_dict`:
 ```python
 In [11]: obj.serialize()
 Out[11]: {'RestName': 'ab'}
