@@ -119,7 +119,7 @@ This can be used to tweak the deserialisation process if necessary:
         def duration_rest_key_extractor(attr, attr_desc, data):
             value = rest_key_extractor(attr, attr_desc, data)
             if attr == "attr_a":
-                # Stupid parsing, this is just a test
+                # Will return PT10S, which is valid ISO8601
                 return "PT"+value[-2:]+"S"
 
         obj = TestDurationObj.from_dict(
