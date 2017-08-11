@@ -27,6 +27,8 @@ But since "[explicit is better than implicit](https://www.python.org/dev/peps/pe
 client.operations.create_or_update(TestKeyTypeObj.from_dict({'attr_d': 42}))
 ```
 
+Note that the two have been unified, so this is exactly the same code.
+
 # Validation
 
 All models have now a `validate` method that return a list with the validation that fails:
