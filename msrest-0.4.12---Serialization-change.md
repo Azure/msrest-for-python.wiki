@@ -1,4 +1,4 @@
-This page to describe all the new features related to serialization in msrest 0.4.12. This is already tested with Autorest / SDK / CLI.
+This page to describe all the new features related to serialization in msrest 0.4.12. This is already tested with Autorest / SDK / CLI and is fully backward compatible.
 
 # Improved automatic Model parsing
 
