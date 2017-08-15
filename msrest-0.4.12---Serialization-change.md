@@ -12,7 +12,7 @@ Given a Model like this one:
                 'attr_d': {'key':'properties.KeyD', 'type': 'int'},
             }
 ```
-Assuming the `create_or_update` operation takes this object as parameter, all these syntax are equivalent:
+Assuming the `create_or_update` operation takes this object as parameter, all these syntaxes are equivalent:
 ```python
 client.operations.create_or_update({'attr_d': 42})
 client.operations.create_or_update({'ATTR_D': 42})
