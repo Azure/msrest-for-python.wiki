@@ -31,7 +31,7 @@ Note that the two implementations have been unified, so this is exactly the same
 
 # Validation
 
-All models have now a `validate` method that return a list with the validation that fails:
+All models have now a `validate` method that returns a list with the validation that fails:
 
 From this class:
 ```python
