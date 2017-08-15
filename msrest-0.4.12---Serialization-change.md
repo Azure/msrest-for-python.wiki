@@ -70,15 +70,15 @@ Out[12]: {'name': 'ab'}
 
 `serialize` will return the JSON for the Azure RestAPI. Which means this also trim readonly values (but there is a `keep_readonly` parameter). `as_dict` can be configured to:
 
-- Change the key used using a callback that receive attribute name, attribute meta and value. A list can be used to imply hierarchy
+- Change the key used using a callback that receive attribute name, attribute meta and value. A list can be used to imply hierarchy. Value can be changed as well to tweak serialization.
 - Keep or not the read only values
 
 Examples:
 ```python
-In [13]: obj.as_dict(key_transformer=lambda attr, attr_desc, value: "prefix_"+attr)
+In [13]: obj.as_dict(key_transformer=lambda attr, attr_desc, value: ("prefix_"+attr, value))
 Out[13]: {'prefix_name': 'ab'}
 
-In [15]: obj.as_dict(key_transformer=lambda attr, attr_desc, value: ["prefix", attr])
+In [15]: obj.as_dict(key_transformer=lambda attr, attr_desc, value: (["prefix", attr], value))
 Out[15]: {'prefix': {'name': 'ab'}}
 ```
 
@@ -87,6 +87,37 @@ Three callbacks are available by default:
 - attribute_transformer : just use the attribute name
 - full_restapi_key_transformer : use RestAPI complete syntax and hierarchy (like serialize)
 - last_restapi_key_transformer : use RestAPI syntax, but not hierarchy (flatten object, but RestAPI case, close to CLI `to_dict`)
+
+These transformers can be used to change on the fly the value if necessary:
+
+```python
+        testobj = self.TestObj()
+        testobj.attr_a = "myid"
+        testobj.attr_b = 42
+        testobj.attr_c = True
+        testobj.attr_d = [1,2,3]
+        testobj.attr_e = {"pi": 3.14}
+        testobj.attr_f = timedelta(1)
+        testobj.attr_g = "RecursiveObject"
+
+        def value_override(attr, attr_desc, value):
+            key, value = last_restapi_key_transformer(attr, attr_desc, value)
+            if key == "AttrB":
+                value += 1
+            return key, value
+
+        jsonable = json.dumps(testobj.as_dict(key_transformer=value_override))
+        expected = {
+            "id": "myid",
+            "AttrB": 43,
+            "Key_C": True,
+            "AttrD": [1,2,3],
+            "AttrE": {"pi": 3.14},
+            "AttrF": "P1D",
+            "AttrG": "RecursiveObject"
+        }
+        self.assertDictEqual(expected, json.loads(jsonable))
+```
 
 # Deserialization
 
