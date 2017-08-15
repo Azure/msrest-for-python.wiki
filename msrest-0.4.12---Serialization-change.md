@@ -52,7 +52,7 @@ We can call validate directly:
 In [5]: obj = TestObj("ab")
 
 In [7]: obj.validate()
-Out[7]: [msrest.exceptions.ValidationError("Parameter 'name' must have length greater than 3.")]
+Out[7]: [msrest.exceptions.ValidationError("Parameter 'TestObj.name' must have length greater than 3.")]
 ```
 
 This will recursively validate the entire model, and return the complete list.
