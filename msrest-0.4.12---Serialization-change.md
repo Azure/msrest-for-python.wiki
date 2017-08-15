@@ -136,7 +136,7 @@ In [20]: a = TestObj.from_dict({'name': 'ab'}) ; print(type(a), a)
 This can be used to tweak the deserialisation process if necessary:
 
 ```python
-        # Scheduler returns duration as "00:00:10"
+        # Scheduler returns duration as "00:00:10", which is not ISO8601 valid
         class TestDurationObj(Model):
             _attribute_map = {
                 'attr_a': {'key':'attr_a', 'type':'duration'},
