@@ -27,7 +27,7 @@ But since "[explicit is better than implicit](https://www.python.org/dev/peps/pe
 client.operations.create_or_update(TestKeyTypeObj.from_dict({'attr_d': 42}))
 ```
 
-Note that the two implementations have been unified, so this is exactly the same code.
+Note that the two implementations have been unified, so this is exactly the same parse. There is no advantage to use `from_dict` or direct dict.
 
 # Validation
 
