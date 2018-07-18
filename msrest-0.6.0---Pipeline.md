@@ -36,11 +36,12 @@ We use the "pipeline" terminology, because we can use a set of policies to chang
 
 ```python
 from msrest.pipeline import ClientRequest, Pipeline,
-from msrest.pipeline.universal import UserAgentPolicy
+from msrest.pipeline.universal import UserAgentPolicy, HeadersPolicy
 
 request = ClientRequest("GET", "http://bing.com")
 policies = [
-    UserAgentPolicy("myuseragent")
+    UserAgentPolicy("myuseragent"),
+    HeadersPolicy({"Authorization": "Bearer complextoken"})
 ]
 
 with Pipeline(policies=policies) as pipeline:
