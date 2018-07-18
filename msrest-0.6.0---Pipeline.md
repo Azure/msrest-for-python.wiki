@@ -10,7 +10,7 @@ Pipeline for Python is a mix of a portage of the [Pipeline package for Go](https
 
 For many years, the Python community mostly used [requests](https://github.com/requests/requests/) as the de-facto HTTP standard library. Which means they was no need to actually separate the implementation choices of `requests`, from the actual HTTP spec. This becomes problematic with the async world, where `requests` was not available in `async`, and then [aiohttp](https://aiohttp.readthedocs.io/en/stable/) was the simplest solution. Two libraries, two different API but for one purpose: doing HTTP calls.
 
-Like the [h11](https://h11.readthedocs.io/en/latest/) library made a difference between HTTP spec and HTTP implementation but was low level, Pipeline abstract HTTP high level implementation to a common HTTP layer, that does not require to know any deep implementation details. This is a basic example:
+Like the [h11](https://h11.readthedocs.io/en/latest/) library made a difference between HTTP spec implementation and HTTP actual client implementation but was low level, Pipeline abstract HTTP high level implementation to a common HTTP layer, that does not require to know any deep implementation details. This is a basic example:
 
 ```python
 from msrest.pipeline import ClientRequest, Pipeline, AsyncPipeline
