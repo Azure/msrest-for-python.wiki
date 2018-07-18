@@ -6,7 +6,7 @@ This page describes the new feature "pipeline" introduced with msrest 0.6.0, and
 
 Pipeline for Python is a mix of a portage of the [Pipeline package for Go](https://github.com/Azure/azure-pipeline-go) and the [SansIO movement of Python](https://sans-io.readthedocs.io/).
 
-Important note: the pipeline implementation is designed to be independent of Autorest and could be externalized as new library. Nothing described in this overview is related to Autorest, see chapter 2 for Autorest integration.
+> Important note: the pipeline implementation is designed to be independent of Autorest and could be externalized as new library. Nothing described in this overview is related to Autorest, see chapter 2 for Autorest integration.
 
 For many years, the Python community mostly used [requests](https://github.com/requests/requests/) as the de-facto HTTP standard library. Which means they was no need to actually separate the implementation choices of `requests`, from the actual HTTP spec. We then don't think about doing HTTP requests, but think about calling `requests` to do so (which is not exactly the same thing). This becomes problematic with the async world, where `requests` was not available in `async`, and then [aiohttp](https://aiohttp.readthedocs.io/en/stable/) was the simplest solution. Two libraries, two different API but for one purpose: doing HTTP call.
 
@@ -90,6 +90,21 @@ A client response contains
 ```
 - `next` is a read-only attribute that contains a pointer to the next policy or HTTP engine.
 
+### AsyncHTTPPolicy
+
+`AsyncHTTPPolicy` is simply the async version of `HTTPPolicy`:
+
+```python
+    @abc.abstractmethod
+    async def send(self, request, **kwargs):
+        # type: (ClientRequest, Any) -> ClientResponse
+        """Mutate the request..
+        """
+        return await self.next.send(request, **kwargs)
+```
+- `next` is a read-only attribute that contains a pointer to the next policy or HTTP engine.
+
+
 ### SansIOHTTPPolicy
 
 This is a simple abstract class, that can act before the request is done, or act after. For instance:
@@ -126,7 +141,7 @@ FIXME: describe what parameters are only available for this engine for complex s
 
 # Autorest
 
-Autorest is using Pipeline has it's HTTP client as of msrest 0.6.0. The default sync Pipeline implementation is as follow:
+Autorest is using Pipeline has its HTTP client as of msrest 0.6.0. The default sync Pipeline implementation is as follow:
 
 ```python
     def _create_default_pipeline(self):
@@ -146,7 +161,7 @@ Autorest is using Pipeline has it's HTTP client as of msrest 0.6.0. The default 
         )
 ```
 
-With an instance a Autorest client in a `client` variable, pipeline can be changed anytime using:
+With an instance of Autorest client in a `client` variable, pipeline can be changed anytime using:
 ```python
 client.config.pipeline = Pipeline(**custom_own_parameters)
 ```
