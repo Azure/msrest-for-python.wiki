@@ -49,7 +49,7 @@ with Pipeline(policies=policies) as pipeline:
     assert response.status_code == 200
     assert response.request.headers["User-Agent"] == "myuseragent"
 ```
-(some `policies` list works as well in `AsyncPipeline`)
+(same `policies` variable works as well in `AsyncPipeline`)
 
 If a policy just modifies or annotate the request based on the HTTP specification, it's then a subclass `SansIOHTTPPolicy` and will work in either `Pipeline` or `AsyncPipeline` context.
 
