@@ -51,9 +51,9 @@ with Pipeline(policies=policies) as pipeline:
 ```
 (same `policies` variable works as well in `AsyncPipeline`)
 
-If a policy just modifies or annotate the request based on the HTTP specification, it's then a subclass `SansIOHTTPPolicy` and will work in either `Pipeline` or `AsyncPipeline` context.
+If a policy just modifies or annotate the request based on the HTTP specification, it's then a subclass of `SansIOHTTPPolicy` and will work in either `Pipeline` or `AsyncPipeline` context.
 
-Some policies are more complex, like retries strategy, and need to give the control on the HTTP workflow. In the current version, they are subclasses of `HTTPPolicy` or `AsyncHTTPPolicy`, can be used only in one pipeline type. We hope to improve the system in further version to make more and more scenario available natively in `SansIOHTTPPolicy`.
+Some policies are more complex, like retries strategy, and need to give the control on the HTTP workflow. In the current version, they are subclasses of `HTTPPolicy` or `AsyncHTTPPolicy`, can be used only in one pipeline type. We hope to improve the system in further version to make more and more scenarios available natively in `SansIOHTTPPolicy`.
 
 ## Basic models
 
