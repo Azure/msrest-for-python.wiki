@@ -8,7 +8,7 @@ Pipeline for Python is a mix of a portage of the [Pipeline package for Go](https
 
 > Important note: the pipeline implementation is designed to be independent of Autorest and could be externalized as new library. Nothing described in this overview is related to Autorest, see chapter 2 for Autorest integration.
 
-For many years, the Python community mostly used [requests](https://github.com/requests/requests/) as the de-facto HTTP standard library. Which means they was no need to actually separate the implementation choices of `requests`, from the actual HTTP spec. We then don't think about doing HTTP requests, but think about calling `requests` to do so (which is not exactly the same thing). This becomes problematic with the async world, where `requests` was not available in `async`, and then [aiohttp](https://aiohttp.readthedocs.io/en/stable/) was the simplest solution. Two libraries, two different API but for one purpose: doing HTTP call.
+For many years, the Python community mostly used [requests](https://github.com/requests/requests/) as the de-facto HTTP standard library. Which means they was no need to actually separate the implementation choices of `requests`, from the actual HTTP spec. This becomes problematic with the async world, where `requests` was not available in `async`, and then [aiohttp](https://aiohttp.readthedocs.io/en/stable/) was the simplest solution. Two libraries, two different API but for one purpose: doing HTTP calls.
 
 Like the [h11](https://h11.readthedocs.io/en/latest/) library made a difference between HTTP spec and HTTP implementation but was low level, Pipeline abstract HTTP high level implementation to a common HTTP layer, that does not require to know any deep implementation details. This is a basic example:
 
