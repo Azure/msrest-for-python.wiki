@@ -130,7 +130,32 @@ This is a simple abstract class, that can act before the request is done, or act
 
 ### Generic HTTP configuration
 
-FIXME: describe the set of common HTTP configuration that have been externalized as not implementation specific
+Some of the basic configuration for HTTP client are related mostly to the HTTP spec and can be externalized as a common set of parameters that all HTTP implementation should support. For example, proxies or custom certificate. This is the purpose of the `HTTPSenderConfiguration` configuration class.
+
+| Section         | Attribute        | Type | Default Value | Description                              |
+|-----------------|------------------|------|---------------|------------------------------------------|
+| Connection      | timeout          | int  | 100           | Timeout of connect or read connection    |
+|                 | verify           | bool | True          | Should I verify the certificate          |
+|                 | cert             | str  | None          | Path to a certificate                    |
+| Proxies         | proxies          | dict | {}            | Proxies, keys are protocol               |
+|                 | use_env_settings | bool | True          | Trust HTTP_PROXY env variable and .netrc |
+| Redirect_Policy | allow            | bool | True          | Allow redirect                           |
+|                 | max_redirects    | int  | 30            | Max redirection before failing           |
+
+Example:
+
+```python
+from msrest.pipeline import Pipeline, HTTPSenderConfiguration, get_default_engine
+
+config = HTTPSenderConfiguration()
+config.connection.timeout = 10
+config.redirect_policy.allow = False
+
+request = ClientRequest("GET", "http://bing.com")
+with Pipeline(sender=get_default_engine(config)) as pipeline:
+    pipeline.run(request)
+```
+(same configuration object can be used for async)
 
 ### `requests` based engine
 
