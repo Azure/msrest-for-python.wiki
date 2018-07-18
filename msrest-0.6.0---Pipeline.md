@@ -40,7 +40,7 @@ from msrest.pipeline.universal import UserAgentPolicy
 
 request = ClientRequest("GET", "http://bing.com")
 policies = [
-    UserAgentPolicy("myusergant")
+    UserAgentPolicy("myuseragent")
 ]
 
 with Pipeline(policies=policies) as pipeline:
