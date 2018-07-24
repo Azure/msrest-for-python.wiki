@@ -65,6 +65,9 @@ A client request contains:
 - A headers dict
 - Body (attribute `data`)
 - An attribute `files`, which is actually a shortcut to define multipart body.
+- A `pipeline_context`, which contains the execution context of this query in the current Pipeline.
+
+Pipeline context allows to do keep some information about the current state of the requests. For example, how may retry have been tempted in this request.
 
 ### ClientResponse
 
